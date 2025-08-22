@@ -1,4 +1,4 @@
-<![CDATA[<template>
+<template>
   <div class="space-y-4">
     <div class="flex justify-between items-center mb-4">
       <button

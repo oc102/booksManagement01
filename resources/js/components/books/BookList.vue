@@ -1,4 +1,4 @@
-<![CDATA[<template>
+<template>
   <div class="space-y-6">
     <BookSearch
       :search-query="searchParams.keyword"
