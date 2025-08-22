@@ -32,7 +32,7 @@ class Book extends Model
     ];
 
     /**
-     * タイトルまたは著者で検索するスコープ
+     * キーワードで検索するスコープ
      */
     public function scopeSearch($query, ?string $search)
     {
@@ -47,6 +47,32 @@ class Book extends Model
                   ->orWhere('publisher', 'LIKE', "%{$search}%")
                   ->orWhere('isbn', 'LIKE', "%{$search}%");
         });
+    }
+
+    /**
+     * 受入区分で検索するスコープ
+     */
+    public function scopeAcceptanceType($query, ?string $type)
+    {
+        if (!$type) {
+            return $query;
+        }
+
+        return $query->where('acceptance_type', $type);
+    }
+
+    /**
+     * 受入日の期間で検索するスコープ
+     */
+    public function scopeAcceptanceDateBetween($query, ?string $from, ?string $to)
+    {
+        if ($from) {
+            $query->whereDate('acceptance_date', '>=', $from);
+        }
+        if ($to) {
+            $query->whereDate('acceptance_date', '<=', $to);
+        }
+        return $query;
     }
 
     /**
